@@ -1,40 +1,64 @@
 #include <iostream>
 using namespace std;
 
-class rectangular
+class Rectangle
 {
+private:
+  double width, height;
+
 public:
-  double height, width;
-
-  rectangular()
+  Rectangle()
   {
-    height = 1;
     width = 1;
+    height = 1;
   }
-
-  rectangular(double newlenght, double newwidth)
+  Rectangle(double newWidth, double newHeight)
   {
-    height = newlenght;
-    width = newwidth;
+    width = newWidth;
+    height = newHeight;
   }
-
-  double getArea()
+  double getWidth() const
   {
-    return height * width;
+    return width;
   }
-
-  double getPermeter()
+  void setWidth(double newWidth)
   {
-    return 2 * (height + width);
+    width = newWidth;
+  }
+  double getHeight() const
+  {
+    return height;
+  }
+  void setHeight(double newHeight)
+  {
+    height = newHeight;
+  }
+  double getArea() const
+  {
+    return width * height;
+  }
+  double getPerimeter() const
+  {
+    return 2 * (width + height);
   }
 };
 
 int main()
 {
-  rectangular rectangular1(5, 6);
+  Rectangle rectangle1(4, 40);
+  Rectangle rectangle2(3.5, 35.9);
 
-  cout << "The area of the rectangular of " << rectangular1.getArea() << endl;
-  cout << "The area of the rectangular of " << rectangular1.getPermeter() << endl;
+  cout << "Rectangle 1:" << endl;
+  cout << "Width: " << rectangle1.getWidth() << endl;
+  cout << "Height: " << rectangle1.getHeight() << endl;
+  cout << "Area: " << rectangle1.getArea() << endl;
+  cout << "Perimeter: " << rectangle1.getPerimeter() << endl;
+
+  cout << "\nRectangle 2:" << endl;
+  cout << "Width: " << rectangle2.getWidth() << endl;
+  cout << "Height: " << rectangle2.getHeight() << endl;
+  cout << "Area: " << rectangle2.getArea() << endl;
+  cout << "Perimeter: " << rectangle2.getPerimeter() << endl;
 
   return 0;
 }

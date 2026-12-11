@@ -1,53 +1,63 @@
 #include <iostream>
 using namespace std;
 
-class Rectangle {
+class Rectangle
+{
 private:
     double width;
     double height;
 
 public:
     // No-arg constructor
-    Rectangle() {
+    Rectangle()
+    {
         width = 1;
         height = 1;
     }
 
     // Parameterized constructor
-    Rectangle(double newWidth, double newHeight) {
+    Rectangle(double newWidth, double newHeight)
+    {
         width = newWidth;
         height = newHeight;
     }
 
     // Accessor and mutator functions for width
-    double getWidth() const {
+    double getWidth() const
+    {
         return width;
     }
 
-    void setWidth(double newWidth) {
+    void setWidth(double newWidth)
+    {
         width = newWidth;
     }
 
     // Accessor and mutator functions for height
-    double getHeight() const {
+    double getHeight() const
+    {
         return height;
     }
 
-    void setHeight(double newHeight) {
+    void setHeight(double newHeight)
+    {
         height = newHeight;
     }
 
     // Area and perimeter functions
-    double getArea() const {
+    double getArea() const
+    {
         return width * height;
     }
 
-    double getPerimeter() const {
+    double getPerimeter() const
+    {
         return 2 * (width + height);
     }
 };
 
-int main() {
+int main()
+{
     Rectangle rectangle1(4, 40);
     Rectangle rectangle2(3.5, 35.9);
 
