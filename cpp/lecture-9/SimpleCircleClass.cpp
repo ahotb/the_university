@@ -14,7 +14,7 @@ public:
   }
 
   // Construct a circle object
-  Circle(double newRadius)
+  Circle(double newRadius)  
   {
     radius = newRadius;
   }
