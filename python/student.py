@@ -28,14 +28,25 @@ def is_enrolled(name, courses) -> str:
         return False
 
 
+def calculate_average_grade(name) -> float | None:
+    if name not in student_records:
+        print(f"Student '{name}' not found.")
+        return None
+    else:
+        grades = student_records[name]["grades"]
+        if not grades:
+            return 0
+
+        return float(sum(grades) / len(grades))
+
+
 add_student("Alice", 20, ["Math", "Physics"])
 add_student("Bob", 22, ["Biology", "Chemistry"])
 add_grade("Alice", 90)
 add_grade("Alice", 85)
 add_grade("Bob", 75)
-add_grade("Charlie", 80)  # Non-existent student
-print(is_enrolled("Alice", "Math"))  # Should return True
-print(is_enrolled("Alice", "Biology"))  # Should return False
-print(is_enrolled("Bob", "Biology"))  # Should return True
-# Non-existent student, should print message and return False
-print(is_enrolled("Charlie", "Math"))
+print(calculate_average_grade("Alice"))  # يجب أن تعيد 87.5
+print(calculate_average_grade("Bob"))  # يجب أن تعيد 75.0
+# طالب غير موجود، يجب طباعة رسالة وإرجاع None
+print(calculate_average_grade("Charlie"))
+print(calculate_average_grade("Alice"))  # يجب أن تعيد 87.5 مرة أخرى
