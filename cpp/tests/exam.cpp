@@ -1,42 +1,65 @@
 #include <iostream>
 using namespace std;
 
-bool isSorted(const int list[], int size)
+class Rectangle
 {
-    for (int i = 0; i < size - 1; i++)
-        if (list[i] > list[i + 1])
-            return false;
-    return true;
-}
+private:
+    double width, height;
+
+public:
+    Rectangle()
+    {
+        width = 1;
+        height = 1;
+    }
+    Rectangle(double newwidth, double newheight)
+    {
+        width = newwidth;
+        height = newheight;
+    }
+    double getwidth() const
+    {
+        return width;
+    }
+    void setwidth(double newwidth)
+    {
+        width = newwidth;
+    }
+    double getheight() const
+    {
+        return height;
+    }
+    void setheight(double newheight)
+    {
+        width = newheight;
+    }
+    double getArea() const
+    {
+        return width * height;
+    }
+    double getPerimeter() const
+    {
+        return 2 * (width + height);
+    }
+};
 
 int main()
 {
-    const int MAX_SIZE = 80;
-    cout << "Enter the size of the list: ";
-    int size;
-    cin >> size;
-    int list[MAX_SIZE];
+    Rectangle rectangle1(4, 40);
+    Rectangle rectangle2(3.5, 35.9);
 
-    for (int i = 0; i < size; i++)
-    {
-        cout << "Enter the list: ";
-        cin >> list[i];
-    }
-    if (isSorted(list, size))
-    {
-        cout << "The list is already sorted" << endl;
-    }
-    else
-    {
-        cout << "The list is not sorted" << endl;
-    }
+    
+    cout << "rectangle 1 " << endl;
+    cout << "Widht :" << rectangle1.getwidth() << endl;
+    cout << "Height :" << rectangle1.getheight() << endl;
+    cout << "Area: " << rectangle1.getArea() << endl;
+    cout << "Perimeter: " << rectangle1.getPerimeter() << endl;
+
+    cout << "\nrectangle 2 " << endl;
+    cout << "Widht :" << rectangle2.getwidth() << endl;
+    cout << "Height :" << rectangle2.getheight() << endl;
+    cout << "Area: " << rectangle2.getArea() << endl;
+    cout << "Perimeter: " << rectangle2.getPerimeter() << endl;
+
     return 0;
 }
-
-// bool isReverse(const int list1[], const int list2[], int size)
-// {
-//     for (int i = 0; i < size; i++)
-//         if (list1[i] != list2[size - 1 - i])
-//             return false;
-//     return true;
-// }
