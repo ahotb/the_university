@@ -40,13 +40,18 @@ def calculate_average_grade(name) -> float | None:
         return float(sum(grades) / len(grades))
 
 
+def list_students_by_course(course):
+    enrolled_students = []
+    for key, value in student_records.items():
+        if course in value["courses"]:
+            enrolled_students.append(key)
+    return enrolled_students
+
+
 add_student("Alice", 20, ["Math", "Physics"])
-add_student("Bob", 22, ["Biology", "Chemistry"])
-add_grade("Alice", 90)
-add_grade("Alice", 85)
-add_grade("Bob", 75)
-print(calculate_average_grade("Alice"))  # يجب أن تعيد 87.5
-print(calculate_average_grade("Bob"))  # يجب أن تعيد 75.0
-# طالب غير موجود، يجب طباعة رسالة وإرجاع None
-print(calculate_average_grade("Charlie"))
-print(calculate_average_grade("Alice"))  # يجب أن تعيد 87.5 مرة أخرى
+add_student("Bob", 22, ["Math", "Biology"])
+add_student("Diana", 23, ["Chemistry", "Physics"])
+print(list_students_by_course("Math"))  # Should return ["Alice", "Bob"]
+print(list_students_by_course("Physics"))  # Should return ["Alice", "Diana"]
+print(list_students_by_course("Biology"))  # Should return ["Bob"]
+print(list_students_by_course("History"))  # Should return an empty list
